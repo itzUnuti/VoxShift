@@ -6,9 +6,13 @@ VoxShift is a free voice training app for feminization, masculinization, androgy
 
 Everything stays on your computer. No account, no upload, no tracking.
 
+**[Try it online](https://itzunuti.github.io/VoxShift/)**, nothing to install. Use Chrome or Edge, click **Listen** and allow the microphone. Your voice is analysed in your browser and is never sent to the website.
+
 ![The live view, with the perception gauge on top and pitch, resonance, spectrogram and formants below](docs/images/live.png)
 
 ## Install
+
+The [online version](https://itzunuti.github.io/VoxShift/) does everything. Install VoxShift if you prefer to run it yourself or use it offline.
 
 1. Install [Node.js](https://nodejs.org) (the LTS version).
 2. [Download VoxShift](https://github.com/itzUnuti/VoxShift/archive/refs/heads/main.zip) and unzip it.
