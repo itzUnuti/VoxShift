@@ -52,7 +52,7 @@ export function App() {
   return (
     <div className="flex h-dvh flex-col">
       <header className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2 border-b border-line px-5 py-2">
-        <span className="flex items-center gap-2 text-[16px] font-semibold tracking-tight"><img src="/icon.svg" alt="" className="size-6" />VoxShift</span>
+        <span className="flex items-center gap-2 text-[16px] font-semibold tracking-tight"><img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="size-6" />VoxShift</span>
         <nav aria-label={t('Pages', 'Pages')} className="flex flex-wrap">
           {views.map(([id, name]) => (
             <button key={id} type="button" aria-current={view === id ? 'page' : undefined} onClick={() => ui.set({ view: id })}
