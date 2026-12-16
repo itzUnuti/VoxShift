@@ -1,72 +1,90 @@
 # VoxShift
 
-Application web locale d'entraînement vocal : féminisation, masculinisation, androgynie ou cible personnalisée. Elle analyse le micro en temps réel et affiche la hauteur, la résonance, les formants, le poids vocal et une estimation de la perception sur une échelle de 0 à 100.
+**See your voice change while you speak.**
 
-Le son ne quitte jamais l'ordinateur : pas de serveur, pas de compte, pas de télémétrie.
+VoxShift is a free voice training app for feminization, masculinization, androgyny, or any target you choose. Talk into your microphone and it shows, live, how your pitch, resonance and vocal weight combine, and where your voice may land between masculine and feminine.
 
-> L'estimation de perception est une **heuristique expérimentale**. Elle n'a pas été validée auprès d'auditeurs, ce n'est pas une probabilité, et elle ne dit rien du sexe ou du genre de la personne qui parle. VoxShift ne remplace pas un·e orthophoniste. En cas de douleur, de gêne ou d'enrouement, arrêtez l'exercice.
+Everything stays on your computer. No account, no upload, no tracking.
 
-## Installation
+![The live view, with the perception gauge on top and pitch, resonance, spectrogram and formants below](docs/images/live.png)
 
-Il faut [Node.js](https://nodejs.org) 20.19 ou plus récent, et Chrome ou Edge.
+## Install
 
-```
-git clone https://github.com/itzUnuti/VoxShift.git
-cd VoxShift
-npm install
-npm run dev
-```
+1. Install [Node.js](https://nodejs.org) (the LTS version).
+2. [Download VoxShift](https://github.com/itzUnuti/VoxShift/archive/refs/heads/main.zip) and unzip it.
+3. Open a terminal in the unzipped folder and run:
 
-Ouvrez l'adresse affichée (par défaut http://localhost:5173), cliquez sur « Écouter » et autorisez le micro. Les navigateurs n'ouvrent le micro que sur `localhost` ou en HTTPS.
+   ```
+   npm install
+   npm run dev
+   ```
 
-| Commande | Effet |
-|---|---|
-| `npm run dev` | serveur de développement |
-| `npm run build`, puis `npm run preview` | version optimisée |
-| `npm test` | tests unitaires sur signaux synthétiques |
-| `npm run typecheck` | vérification des types |
-| `npm run references` | recalcule les repères de résonance à partir des données de Hillenbrand et al. (1995) |
+4. Open the address it shows, usually http://localhost:5173, in Chrome or Edge.
+5. Click **Listen** and allow the microphone.
 
-## Bien mesurer
+Next time, you only need `npm run dev`. To quit, close the terminal.
 
-- Laissez désactivés le gain automatique, l'annulation d'écho et la réduction de bruit : ils modifient le timbre.
-- Gardez le même micro, à la même distance. Les mesures de poids vocal dépendent beaucoup du matériel.
-- Un casque Bluetooth en mode appel coupe souvent les aigus, ce qui fausse les formants.
-- Regardez la moyenne sur 10 s plutôt que la valeur instantanée : la résonance varie avec chaque voyelle.
+**Never used a terminal? Follow the steps above, or ask your favorite AI to explain.** You can paste this:
 
-## Fonctions
+> I want to install VoxShift on my computer: https://github.com/itzUnuti/VoxShift. I have never used a terminal. Walk me through it one step at a time, and ask which system I use first.
 
-- **En direct** : jauge de perception (instantané, 2 s, 10 s, session), hauteur et résonance défilantes avec zones réglables, spectrogramme, formants F1 à F4, poids vocal, oscilloscope, radar, contribution de chaque indice, remarques tirées des mesures. Vue compacte et mode sans résultats.
-- **Entraînement** : voyelles, glissés, phrases et textes en français et en anglais, parole spontanée, régularité, comparaison avec l'essai précédent.
-- **Enregistrements** : enregistrement WAV, import WAV, MP3 et M4A, comparaison A/B synchronisée, voix de référence, export WAV, CSV et JSON.
-- **Progression** : historique par session et par jour, export CSV et JSON.
-- **Méthode** : repères, fiabilité de chaque mesure et sources, dans l'application.
-- **Réglages** : micro, traitements du navigateur, 44,1 ou 48 kHz, cibles, zones, pondérations, couleurs, français ou anglais.
+## What you can do
 
-## Architecture
+### Watch your voice live
 
-```
-src/
-  audio/        capture (AudioWorklet), worker d'analyse, moteur, encodage WAV
-  dsp/          YIN, LPC de Burg, formants, conduit vocal, qualité de voix, VAD, agrégats
-  perception/   repères, modèle de perception, objectifs, remarques
-  storage/      IndexedDB, exports
-  state/        état de l'interface et réglages
-  training/     exercices
-  ui/           vues et graphiques sur canvas
-tests/          synthèse de voix et tests
-docs/           méthode scientifique
-```
+Pick a goal and speak. The gauge moves as you talk, and short remarks tell you what is working and what you could try next. You also see what drives the result, so you know whether to work on pitch, resonance or something else.
 
-L'AudioWorklet envoie les échantillons à un Web Worker, qui calcule une trame toutes les 10 ms. `src/dsp` et `src/perception` ne dépendent pas du navigateur : les tests les exécutent directement.
+Want less on screen? The compact view keeps only the essentials. You can also hide the results and simply talk.
 
-## Limites
+![The compact view, with a large gauge and four measurements](docs/images/compact.png)
 
-- Les formants sont moins sûrs au-dessus de 300 Hz de F0 et en voix nasale.
-- L'articulation, le choix des mots et le contexte influencent la perception et n'entrent pas dans le score.
-- Les repères viennent surtout de locuteurs anglophones d'Amérique du Nord.
-- L'effort et la santé des cordes vocales ne sont pas mesurés.
-- Les niveaux sont en dBFS, pas en dB SPL.
-- Les données sont dans le navigateur : effacer les données du site les supprime. Exportez ce que vous voulez garder.
+### Practice with guided exercises
 
-Sources, formules et résultats de vérification : [docs/SCIENCE.md](docs/SCIENCE.md).
+Vowels, glides, everyday sentences and short texts in English and French, or free conversation. After each exercise, you see how it compares with last time.
+
+![A training exercise, with sentences to read aloud under the gauge](docs/images/training.png)
+
+### Compare two recordings
+
+Record yourself or import a WAV, MP3 or M4A file, then switch between A and B while listening. You can also set a recording as your reference voice.
+
+![Two recordings compared side by side](docs/images/compare.png)
+
+### Follow your progress
+
+Your sessions are charted day by day. You can export your results and recordings at any time.
+
+*The screenshots show the real app analysing computer-generated voices.*
+
+## Get good results
+
+- **Keep the same setup.** Use the same microphone at the same distance, in a quiet room.
+- **Prefer a wired or built-in microphone.** Bluetooth headsets often cut the high frequencies VoxShift needs.
+- **Trust the 10 s average, not the instant value.** Resonance changes with every vowel.
+- **Compare yourself with yourself.** Progress over weeks says more than one score.
+- **Stay comfortable.** If your voice hurts, tires or gets hoarse, stop and rest.
+
+## What the score means
+
+The 0 to 100 score is an **experimental estimate** of how your voice may be heard. It combines pitch, resonance, vocal weight and melody, using published voice research.
+
+It has not been tested with real listeners, and it is not a probability. It says nothing about your gender. People also listen to your words, your articulation and the context, which VoxShift does not measure. The reference voices are mostly North American English, so other languages may differ a little.
+
+VoxShift does not replace a speech therapist or voice coach.
+
+## Questions
+
+**Where are my recordings?**
+In your browser, on your computer. Clearing the browser's data for this site deletes them, so export what you want to keep.
+
+**It does not hear me.**
+Check that the browser is allowed to use the microphone, then choose the right one in **Settings**.
+
+**There is no score.**
+Speak for a few more seconds, a little closer to the microphone. VoxShift shows no score when the sound is too short or too noisy.
+
+**Can I use it in French?**
+Yes. Switch the language in **Settings**.
+
+**How does it work?**
+Open the **Method** page in the app. The [full scientific notes](docs/SCIENCE.md) are in French.
