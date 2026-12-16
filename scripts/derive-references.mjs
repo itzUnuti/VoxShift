@@ -1,12 +1,20 @@
 /**
  * Recomputes the population statistics in src/perception/references.ts from the raw data of
  * Hillenbrand, Getty, Clark & Wheeler (1995), as archived from the author's site.
- * Run with `npm run references`. The data file is not redistributed with this project.
+ * Run with `npm run references`, or `npm run references -- path/to/vowdata.dat` for a local copy.
+ * The data file is not redistributed with this project.
  */
+import { readFile } from 'node:fs/promises';
+
 const URL = 'https://web.archive.org/web/2020id_/https://homepages.wmich.edu/~hillenbr/voweldata/vowdata.dat';
 const WEIGHTS = [0.089, 0.102, 0.121, 0.669];
 
-const text = await (await fetch(URL)).text();
+async function download() {
+  const response = await fetch(URL);
+  if (!response.ok) throw new Error(`The archive answered ${response.status}. Download ${URL} in a browser and pass its path.`);
+  return response.text();
+}
+const text = process.argv[2] ? await readFile(process.argv[2], 'utf8') : await download();
 const speakers = new Map();
 for (const line of text.split(/\r?\n/)) {
   const m = line.match(/^([mw]\d\d)(\w\w)\s+(.*)$/);
