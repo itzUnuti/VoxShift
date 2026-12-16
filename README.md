@@ -26,7 +26,10 @@ Next time, you only need `npm run dev`. To quit, close the terminal.
 
 **Never used a terminal? Follow the steps above, or ask your favorite AI to explain.** You can paste this:
 
-> I want to install VoxShift on my computer: https://github.com/itzUnuti/VoxShift. I have never used a terminal. Walk me through it one step at a time, and ask which system I use first.
+```
+I want to install VoxShift on my computer: https://github.com/itzUnuti/VoxShift. 
+I have never used a terminal. Walk me through it one step at a time, and ask which system I use first.
+```
 
 ## What you can do
 
