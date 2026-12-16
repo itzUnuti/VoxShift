@@ -22,7 +22,7 @@ export class VoiceActivityDetector {
   constructor(
     private readonly hopSeconds: number,
     private readonly marginDb = 9,
-    private readonly maxAperiodicity = 0.22,
+    private readonly maxAperiodicity = 0.28,
     private readonly absoluteFloor = -62,
   ) {}
 

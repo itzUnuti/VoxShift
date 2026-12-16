@@ -72,7 +72,7 @@ export interface Estimate {
 
 /** Voiced seconds each window needs: minimum to show anything, then for full confidence. */
 const NEEDS: Record<WindowKind, [number, number]> = {
-  instant: [0.08, 0.2], short: [0.4, 1], medium: [1.5, 4], session: [3, 12],
+  instant: [0.08, 0.2], short: [0.4, 1], medium: [1.5, 4], session: [3, 8],
 };
 const MIN_CONFIDENCE = 35;
 
