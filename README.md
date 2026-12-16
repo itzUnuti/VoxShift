@@ -87,4 +87,4 @@ Speak for a few more seconds, a little closer to the microphone. VoxShift shows 
 Yes. Switch the language in **Settings**.
 
 **How does it work?**
-Open the **Method** page in the app. The [full scientific notes](docs/SCIENCE.md) are in French.
+Open the **Method** page in the app, or read the [full scientific notes](docs/SCIENCE.md).
