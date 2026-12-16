@@ -98,12 +98,14 @@ export function RecordingsView() {
                       style={on ? { background: side === 'A' ? COLOR_A : COLOR_B } : undefined}>{side}</button>
                   );
                 })}
-                <Button variant="ghost" className="px-2.5" onClick={() => settings.set({ referenceId: r.id === referenceId ? null : r.id })}>
-                  {r.id === referenceId ? t('Retirer la référence', 'Unset reference') : t('Référence', 'Set reference')}
+                <Button variant="ghost" className={`px-2.5! ${r.id === referenceId ? 'text-target!' : ''}`} aria-pressed={r.id === referenceId}
+                  title={r.id === referenceId ? t('Ne plus utiliser comme voix de référence', 'Stop using as reference voice') : t('Utiliser comme voix de référence', 'Use as reference voice')}
+                  onClick={() => settings.set({ referenceId: r.id === referenceId ? null : r.id })}>
+                  {t('Référence', 'Reference')}
                 </Button>
-                <Button variant="ghost" className="px-2.5" onClick={() => void db.audio(r.id).then((blob) => blob && download(`${r.name.replace(/[\\/:*?"<>|]/g, '-')}.wav`, blob, 'audio/wav'))}>WAV</Button>
-                <Button variant="ghost" className="px-2.5" onClick={() => download(`${r.name.replace(/[\\/:*?"<>|]/g, '-')}.csv`, '﻿' + seriesCsv(r.report), 'text/csv')}>{t('Courbes', 'Curves')}</Button>
-                <ConfirmButton label={t('Supprimer', 'Delete')} confirm={t('Confirmer ?', 'Confirm?')} onConfirm={() => {
+                <Button variant="ghost" className="px-2.5!" onClick={() => void db.audio(r.id).then((blob) => blob && download(`${r.name.replace(/[\\/:*?"<>|]/g, '-')}.wav`, blob, 'audio/wav'))}>WAV</Button>
+                <Button variant="ghost" className="px-2.5!" onClick={() => download(`${r.name.replace(/[\\/:*?"<>|]/g, '-')}.csv`, '﻿' + seriesCsv(r.report), 'text/csv')}>{t('Courbes', 'Curves')}</Button>
+                <ConfirmButton className="px-2.5!" label={t('Supprimer', 'Delete')} confirm={t('Confirmer ?', 'Confirm?')} onConfirm={() => {
                   if (r.id === referenceId) settings.set({ referenceId: null });
                   void db.deleteRecording(r.id).then(refreshLibrary);
                 }} />

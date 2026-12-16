@@ -56,9 +56,9 @@ export function BandInput({ label, unit, value, onChange, min, max }: {
   const field = (i: 0 | 1) => (
     <input type="number" aria-label={`${label} ${i ? 'max' : 'min'}`} min={min} max={max} key={value[i]} defaultValue={value[i]}
       onBlur={(e) => {
-        const v = Math.min(max, Math.max(min, Number(e.target.value)));
+        const v = e.target.value === '' ? value[i] : Math.min(max, Math.max(min, Number(e.target.value)));
         const next: [number, number] = i ? [value[0], v] : [v, value[1]];
-        if (Number.isFinite(v) && next[0] < next[1]) onChange(next);
+        if (v !== value[i] && next[0] < next[1]) onChange(next);
         else e.target.value = String(value[i]);
       }}
       onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
@@ -90,10 +90,10 @@ export function Panel({ title, value, children, className = '', hint }: {
 export const Key = ({ color }: { color: string }) => <span className="mr-1 ml-2.5 inline-block size-2 rounded-full" style={{ background: color }} />;
 
 /** Asks for a second click before doing something that cannot be undone. */
-export function ConfirmButton({ label, confirm, onConfirm, variant = 'ghost' }: { label: string; confirm: string; onConfirm: () => void; variant?: 'ghost' | 'danger' }) {
+export function ConfirmButton({ label, confirm, onConfirm, variant = 'ghost', className }: { label: string; confirm: string; onConfirm: () => void; variant?: 'ghost' | 'danger'; className?: string }) {
   const [armed, setArmed] = useState(false);
   return (
-    <Button variant={armed ? 'danger' : variant} onBlur={() => setArmed(false)}
+    <Button className={className} variant={armed ? 'danger' : variant} onBlur={() => setArmed(false)}
       onClick={() => { if (armed) onConfirm(); setArmed(!armed); }}>
       {armed ? confirm : label}
     </Button>
