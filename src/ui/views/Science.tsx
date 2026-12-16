@@ -73,7 +73,7 @@ export function ScienceView() {
   };
   const anchors: [string, keyof typeof ANCHORS, string][] = [
     [t('Hauteur', 'Pitch'), 'f0', 'Hz'], [t('Échelle des formants', 'Formant scale'), 'phi', 'Hz'],
-    ['H1*-A3*', 'h1a3', 'dB'], ['H1*-H2*', 'h1h2', 'dB'], [t('Variation de F0', 'F0 variation'), 'f0SdSt', t('½ tons', 'st')],
+    ['H1*-A3*', 'h1a3', 'dB'], ['H1*-H2*', 'h1h2', 'dB'], [t('Variation de F0', 'F0 variation'), 'melodySt', t('½ tons', 'st')],
   ];
   return (
     <div className="h-full overflow-auto">

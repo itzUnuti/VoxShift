@@ -61,7 +61,10 @@ export class Yin {
     if (Number.isFinite(previous) && Math.abs(Math.log2(this.rate / best / previous)) > 0.4) {
       for (const tau of minima) {
         const near = Math.abs(Math.log2(this.rate / tau / previous)) < 0.15;
-        if (near && cmnd[tau] < cmnd[best] + 0.04) { best = tau; break; }
+        // Twice a true period is just as periodic, so a longer lag must be clearly better to win.
+        // Otherwise a jump of an octave would leave the tracker stuck on the old pitch.
+        const limit = tau > best ? cmnd[best] * 0.5 - 0.02 : cmnd[best] + 0.06;
+        if (near && cmnd[tau] < limit) { best = tau; break; }
       }
     }
 

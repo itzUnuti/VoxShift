@@ -12,7 +12,7 @@ function profile(a: Aggregate): number[] {
     positionToScore(position(a.f0, ANCHORS.f0, true)),
     positionToScore(position(a.phi, ANCHORS.phi)),
     100 - vocalWeight(a),
-    a.voicedSeconds >= 3 ? positionToScore(position(a.f0SdSt, ANCHORS.f0SdSt)) : NaN,
+    a.voicedSeconds >= 3 ? positionToScore(position(a.melodySt, ANCHORS.melodySt)) : NaN,
     breathiness(a),
     100 * (1 - ramp(a.steadinessCents, 5, 80)),
   ];

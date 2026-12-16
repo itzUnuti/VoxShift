@@ -28,6 +28,16 @@ describe('formants on synthetic vowels', () => {
   });
 });
 
+describe('switching voices without a pause', () => {
+  it.each([[110, 220], [220, 110], [115, 215], [130, 390]])('follows a jump from %i to %i Hz', (from, to) => {
+    const part = (f0: number) => vowel({ f0, formants: formantsOf('m', 'eh'), seconds: 1, rate: 48000 });
+    const analyzer = new Analyzer(48000);
+    analyzer.process(part(from));
+    const after = analyzer.process(part(to)).slice(10);
+    for (const f of after) expect(off(f.f0, to)).toBeLessThan(0.03);
+  });
+});
+
 describe('voice activity', () => {
   it('ignores digital silence and steady noise', () => {
     expect(aggregate(run(new Float32Array(96000))).voicedSeconds).toBe(0);
@@ -68,6 +78,7 @@ describe('level, clipping and prosody', () => {
     expect(a.rangeSt).toBeGreaterThan(5.5);
     expect(a.rangeSt).toBeLessThan(6.2);
     expect(a.f0SdSt).toBeCloseTo(3 / Math.SQRT2, 0);
+    expect(a.melodySt).toBeCloseTo(3 / Math.SQRT2, 0);
     const flat = aggregate(run(vowel({ f0: 180, formants: formantsOf('w', 'uh'), seconds: 2, rate: 48000 })));
     expect(flat.steadinessCents).toBeLessThan(5);
     expect(flat.steadinessCents).toBeLessThan(a.steadinessCents);

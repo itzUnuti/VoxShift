@@ -40,8 +40,8 @@ export const ANCHORS = {
     low: 0, high: 3.1, provenance: 'partial',
     source: 'Hanson & Chuang (1999): direction published, values assumed',
   },
-  /** Semitones (SD of F0). */
-  f0SdSt: {
+  /** Semitones (SD of F0 within 2 s of voicing). */
+  melodySt: {
     low: 2, high: 4, provenance: 'assumption',
     source: 'Direction from Leung et al. (2018); the numbers are a design choice',
   },

@@ -77,12 +77,15 @@ const NEEDS: Record<WindowKind, [number, number]> = {
 const MIN_CONFIDENCE = 35;
 
 export function estimate(a: Aggregate, kind: WindowKind, weights: CueWeights = DEFAULT_WEIGHTS): Estimate {
+  // Short windows use medians, which shrug off a bad frame. Longer ones use means: after switching
+  // between two voices a median would report only the one that was used longer.
+  const average = kind === 'medium' || kind === 'session';
   const positions: Record<CueId, number> = {
-    pitch: position(a.f0, ANCHORS.f0, true),
-    resonance: position(a.phi, ANCHORS.phi),
-    weight: lightness(a),
+    pitch: position(average ? a.f0Mean : a.f0, ANCHORS.f0, true),
+    resonance: position(average ? a.phiMean : a.phi, ANCHORS.phi),
+    weight: lightness(average ? { h1h2: a.h1h2Mean, h1a3: a.h1a3Mean } : a),
     // Melodic variation is meaningless over a syllable.
-    prosody: a.voicedSeconds >= 3 ? position(a.f0SdSt, ANCHORS.f0SdSt) : NaN,
+    prosody: a.voicedSeconds >= 3 ? position(a.melodySt, ANCHORS.melodySt) : NaN,
   };
   const ids = Object.keys(positions) as CueId[];
   const total = ids.reduce((s, id) => s + (Number.isFinite(positions[id]) ? weights[id] : 0), 0);

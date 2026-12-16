@@ -57,8 +57,13 @@ export interface Aggregate {
   f0Low: number; f0High: number;
   /** Span between those percentiles, semitones. */
   rangeSt: number;
-  /** SD of F0 in semitones: melodic variation. */
+  /** SD of F0 over the whole stretch, semitones. */
   f0SdSt: number;
+  /**
+   * Median SD of F0 within blocks of 2 s of voicing, semitones: melody, as opposed to a change of
+   * overall pitch between one voice and another.
+   */
+  melodySt: number;
   /** Median F0 slope over the last 300 ms before pauses, semitones per second. */
   finalSlope: number;
   /** Median detrended F0 deviation within 250 ms blocks, cents. Lower is steadier. */
@@ -66,6 +71,8 @@ export interface Aggregate {
   f1: number; f2: number; f3: number; f4: number;
   phi: number; phiSd: number; vtl: number;
   h1h2: number; h1a3: number; tilt: number;
+  /** Means, for averages over stretches where the voice may change on purpose. */
+  phiMean: number; h1h2Mean: number; h1a3Mean: number;
   centroid: number; hnr: number; cpp: number;
   level: number; levelSd: number; peakLevel: number; noiseFloor: number;
   /** Voiced level above the background, dB. */
@@ -76,6 +83,7 @@ export interface Aggregate {
 }
 
 const STEADY_BLOCK = 25;
+const MELODY_BLOCK = 200;
 const PAUSE_FRAMES = 20;
 const FINAL_FRAMES = 30;
 
@@ -88,6 +96,7 @@ export class Accumulator {
   private gap = 0;
   private phrase: number[] = [];
   private block: number[] = [];
+  private melody: number[] = [];
   private readonly d = {
     st: new Distribution(-12, 60, 4096),
     f1: new Distribution(150, 1500), f2: new Distribution(400, 3500), f3: new Distribution(1000, 4500), f4: new Distribution(2000, 6500),
@@ -95,7 +104,7 @@ export class Accumulator {
     h1h2: new Distribution(-25, 35), h1a3: new Distribution(-30, 70), tilt: new Distribution(-40, 15),
     centroid: new Distribution(0, 8000), hnr: new Distribution(-40, 50), cpp: new Distribution(-10, 60),
     level: new Distribution(-100, 5), floor: new Distribution(-100, 0),
-    final: new Distribution(-80, 80), steady: new Distribution(0, 400),
+    final: new Distribution(-80, 80), steady: new Distribution(0, 400), melody: new Distribution(0, 20),
   };
 
   add(f: Frame) {
@@ -113,6 +122,12 @@ export class Accumulator {
     const st = semitones(f.f0, 55);
     d.st.add(st);
     d.level.add(f.level);
+    this.melody.push(st);
+    if (this.melody.length === MELODY_BLOCK) {
+      const m = this.melody.reduce((a, b) => a + b, 0) / MELODY_BLOCK;
+      d.melody.add(Math.sqrt(this.melody.reduce((s, x) => s + (x - m) ** 2, 0) / MELODY_BLOCK));
+      this.melody.length = 0;
+    }
     this.phrase.push(st);
     if (this.phrase.length > FINAL_FRAMES) this.phrase.shift();
     this.block.push(st);
@@ -145,11 +160,12 @@ export class Accumulator {
       f0: hz(d.st.median), f0Mean: hz(d.st.mean),
       f0Min: d.st.n ? hz(d.st.min) : NaN, f0Max: d.st.n ? hz(d.st.max) : NaN,
       f0Low: hz(d.st.quantile(0.05)), f0High: hz(d.st.quantile(0.95)),
-      rangeSt: d.st.quantile(0.95) - d.st.quantile(0.05), f0SdSt: d.st.sd,
+      rangeSt: d.st.quantile(0.95) - d.st.quantile(0.05), f0SdSt: d.st.sd, melodySt: d.melody.median,
       finalSlope: d.final.median, steadinessCents: d.steady.median,
       f1: d.f1.median, f2: d.f2.median, f3: d.f3.median, f4: d.f4.median,
       phi, phiSd: d.phi.sd, vtl: vocalTractLength(phi),
       h1h2: d.h1h2.median, h1a3: d.h1a3.median, tilt: d.tilt.median,
+      phiMean: d.phi.mean, h1h2Mean: d.h1h2.mean, h1a3Mean: d.h1a3.mean,
       centroid: d.centroid.median, hnr: d.hnr.median, cpp: d.cpp.median,
       level: d.level.median, levelSd: d.level.sd, peakLevel: d.level.n ? d.level.max : NaN,
       noiseFloor: d.floor.median, snr: d.level.median - d.floor.median,

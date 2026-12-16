@@ -24,7 +24,7 @@ function summary(report: Report): Record<string, Cell> {
     duration_s: round(a.duration), voiced_s: round(a.voicedSeconds),
     perception_estimate_0_100: round(report.estimate.score, 1), signal_confidence_0_100: round(report.estimate.confidence, 1),
     f0_median_hz: round(a.f0), f0_mean_hz: round(a.f0Mean), f0_min_hz: round(a.f0Min), f0_max_hz: round(a.f0Max),
-    f0_range_p5_p95_st: round(a.rangeSt), f0_sd_st: round(a.f0SdSt), final_slope_st_per_s: round(a.finalSlope), steadiness_cents: round(a.steadinessCents),
+    f0_range_p5_p95_st: round(a.rangeSt), f0_sd_st: round(a.f0SdSt), melody_sd_2s_st: round(a.melodySt), final_slope_st_per_s: round(a.finalSlope), steadiness_cents: round(a.steadinessCents),
     f1_hz: round(a.f1, 0), f2_hz: round(a.f2, 0), f3_hz: round(a.f3, 0), f4_hz: round(a.f4, 0),
     formant_scale_hz: round(a.phi, 1), vtl_cm: round(a.vtl),
     weight_index_0_100: round(vocalWeight(a), 1), h1h2_corrected_db: round(a.h1h2), h1a3_corrected_db: round(a.h1a3), tilt_db_per_octave: round(a.tilt),

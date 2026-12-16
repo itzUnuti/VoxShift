@@ -152,7 +152,7 @@ function Result({ phase, exercise, onAgain, onKeep }: { phase: Extract<Phase, { 
     const a = r?.aggregate;
     return [
       r?.estimate.score ?? NaN, (s?.inTarget ?? NaN) * 100, a?.f0 ?? NaN, a?.phi ?? NaN, a ? vocalWeight(a) : NaN,
-      a?.f0SdSt ?? NaN, r?.regularity.f0St ?? NaN, r?.regularity.phiHz ?? NaN,
+      a?.melodySt ?? NaN, r?.regularity.f0St ?? NaN, r?.regularity.phiHz ?? NaN,
     ];
   };
   const names: [string, string, number][] = [

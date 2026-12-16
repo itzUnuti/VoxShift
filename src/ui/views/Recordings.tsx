@@ -7,7 +7,7 @@ import { settings, useSettings, useText } from '../../state/settings';
 import { db, type RecordingMeta } from '../../storage/db';
 import { download, recordingsCsv, seriesCsv, toJson } from '../../storage/export';
 import { Button, ConfirmButton, Key, Segmented } from '../controls';
-import { clock, noteName, num } from '../format';
+import { clock, noteName, num, REASON_TEXT } from '../format';
 import { Radar } from '../viz/Radar';
 import { SeriesChart } from '../viz/SeriesChart';
 import { Empty } from './Progress';
@@ -151,7 +151,7 @@ function useAudio(id: string | undefined, onEnd: () => void) {
 
 function Compare({ a, b }: { a: RecordingMeta; b: RecordingMeta | null }) {
   const t = useText();
-  const { colors } = useSettings();
+  const { colors, lang } = useSettings();
   const [key, setKey] = useState<Key4>('f0');
   const [side, setSide] = useState<Side>('A');
   const [playing, setPlaying] = useState(false);
@@ -197,6 +197,10 @@ function Compare({ a, b }: { a: RecordingMeta; b: RecordingMeta | null }) {
       </h1>
       {!b && <p className="mt-1 text-ink-3">{t('Choisissez un enregistrement B pour comparer deux voix.', 'Choose a recording B to compare two voices.')}</p>}
 
+      {([['A', a], ['B', b]] as const).map(([name, r]) => r && !r.report.estimate.sufficient && (
+        <p key={name} className="mt-1 text-warn">{t(`${name} : pas d’estimation, `, `${name}: no estimate, `)}{REASON_TEXT[r.report.estimate.reasons[0] ?? 'tooShort'][lang]}.</p>
+      ))}
+
       <div className="my-5 flex flex-wrap items-center gap-4">
         <Button variant="primary" onClick={() => { if (playing) { of(side)?.pause(); setPlaying(false); } else play(side, time >= length - 0.1 ? 0 : time); }}>{playing ? t('Pause', 'Pause') : t('Écouter', 'Play')}</Button>
         {b && <Segmented label={t('Voix écoutée', 'Voice playing')} value={side} options={[{ value: 'A', label: 'A' }, { value: 'B', label: 'B' }]} onChange={switchTo} />}
@@ -239,7 +243,7 @@ function Table({ a, b, scores }: { a: Aggregate; b: Aggregate | null; scores: [n
   const rows: [string, number, number, string, number][] = [
     [t('Estimation de perception', 'Perception estimate'), ...scores, '/ 100', 0],
     ...([
-      [t('Hauteur médiane', 'Median pitch'), (x) => x.f0, 'Hz', 0], [t('Étendue', 'Range'), (x) => x.rangeSt, st, 1], [t('Variation mélodique', 'Melodic variation'), (x) => x.f0SdSt, st, 1],
+      [t('Hauteur médiane', 'Median pitch'), (x) => x.f0, 'Hz', 0], [t('Étendue', 'Range'), (x) => x.rangeSt, st, 1], [t('Variation mélodique', 'Melodic variation'), (x) => x.melodySt, st, 1],
       ['F1', (x) => x.f1, 'Hz', 0], ['F2', (x) => x.f2, 'Hz', 0], ['F3', (x) => x.f3, 'Hz', 0], ['F4', (x) => x.f4, 'Hz', 0],
       [t('Résonance', 'Resonance'), (x) => x.phi, 'Hz', 0], [t('Conduit vocal estimé', 'Estimated vocal tract'), (x) => x.vtl, 'cm', 1],
       [t('Poids vocal', 'Vocal weight'), vocalWeight, '/ 100', 0], ['H1*–H2*', (x) => x.h1h2, 'dB', 1], ['H1*–A3*', (x) => x.h1a3, 'dB', 1],

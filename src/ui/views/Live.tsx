@@ -193,7 +193,7 @@ function Measures() {
   const rows: [string, string, string][] = [
     [t('F0 médiane', 'Median F0'), num(a.f0), 'Hz'], [t('F0 moyenne', 'Mean F0'), num(a.f0Mean), 'Hz'],
     [t('F0 minimum', 'Minimum F0'), num(a.f0Min), 'Hz'], [t('F0 maximum', 'Maximum F0'), num(a.f0Max), 'Hz'],
-    [t('Étendue', 'Range'), num(a.rangeSt, 1), st], [t('Variation', 'Variation'), num(a.f0SdSt, 1), st],
+    [t('Étendue', 'Range'), num(a.rangeSt, 1), st], [t('Mélodie', 'Melody'), num(a.melodySt, 1), st],
     [t('Fin de phrase', 'Phrase end'), num(a.finalSlope), t('½ t/s', 'st/s')], [t('Instabilité', 'Unsteadiness'), num(a.steadinessCents), 'cents'],
     ['H1*–H2*', num(a.h1h2, 1), 'dB'], ['H1*–A3*', num(a.h1a3, 1), 'dB'],
     [t('Pente', 'Tilt'), num(a.tilt, 1), 'dB/oct'], [t('Centroïde', 'Centroid'), num(a.centroid), 'Hz'],

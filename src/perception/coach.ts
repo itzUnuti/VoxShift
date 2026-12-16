@@ -100,7 +100,7 @@ export function coach({ goal, target, now, before, estimate, voicedTotal }: Coac
         'Votre résonance est régulière, mais votre hauteur varie beaucoup.',
         'Your resonance is consistent, but your pitch varies considerably.');
     }
-    if (now.f0SdSt < 1.2 && goal !== 'masculinization') {
+    if (now.melodySt < 1.2 && goal !== 'masculinization') {
       add(38, 'flat', 'hint',
         'Votre mélodie est assez plate. Une intonation un peu plus variée est une piste, à volume égal.',
         'Your melody is fairly flat. A little more intonation is worth trying, at the same loudness.');
