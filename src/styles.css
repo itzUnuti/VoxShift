@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+
+@theme {
+  --font-sans: 'Geist Variable', system-ui, 'Segoe UI', sans-serif;
+  --color-bg: #080b12;
+  --color-raised: #0f141e;
+  --color-line: #1c2433;
+  --color-ink: #e9edf5;
+  --color-ink-2: #a3adc0;
+  --color-ink-3: #78849b;
+  --color-target: #00a888;
+  --color-warn: #fbb315;
+  --color-bad: #f0605f;
+}
+
+:root { color-scheme: dark; }
+
+html, body, #root { height: 100%; }
+
+body {
+  @apply bg-bg font-sans text-[14px] leading-snug text-ink antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+button, select, summary, [role='button'], input[type='checkbox'], input[type='color'], input[type='range'] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; border-radius: 4px; }
+
+* { scrollbar-width: thin; scrollbar-color: #2b3548 transparent; }
+
+dialog::backdrop { background: rgb(3 5 10 / 0.65); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
